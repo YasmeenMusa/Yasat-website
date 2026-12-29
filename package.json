@@ -1,0 +1,27 @@
+{
+  "name": "yasat",
+  "version": "1.0.0",
+  "description": "This is a website that I created with the help of AI.\r The focus is to learn how to handle AI agents and to make beautiful website ..\r This is my very first website and I'm still working on it..\r Improvements will be there..Insha'Allah",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YasmeenMusa/Yasat-website.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/YasmeenMusa/Yasat-website/issues"
+  },
+  "homepage": "https://github.com/YasmeenMusa/Yasat-website#readme",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "nodemailer": "^11.4.1"
+  }
+}
