@@ -5,6 +5,7 @@ const nodemailer = require("nodemailer");
 const path = require("path");
 
 const app = express();
+app.set("trust proxy", 1);
 app.use(express.json({ limit: "20kb" }));
 app.use(express.static(path.join(__dirname, "../frontend"))); // serves the website
 
@@ -63,5 +64,9 @@ app.post("/api/contact", limiter, async (req, res) => {
   }
 });
 
-const port = process.env.PORT || 3000;
-app.listen(port, () => console.log(`Open http://localhost:${port}`));
+// Run a server on your computer; on Vercel, just share the app
+if (require.main === module) {
+  const port = process.env.PORT || 3000;
+  app.listen(port, () => console.log(`Open http://localhost:${port}`));
+}
+module.exports = app;
