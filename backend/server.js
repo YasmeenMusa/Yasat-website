@@ -47,6 +47,8 @@ app.post("/api/contact", limiter, async (req, res) => {
   )
     return res.status(400).json({ message: "One of the fields is too long." });
 
+    console.log("User set:", Boolean(process.env.EMAIL_USER), "Password length:", (process.env.EMAIL_PASS || "").length);
+
   try {
     await mailer.sendMail({
       from: process.env.EMAIL_USER,
