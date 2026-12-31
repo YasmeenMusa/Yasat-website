@@ -99,3 +99,19 @@ footer{grid-template-columns:.8fr 2fr 1fr}
 .slider .logos span{flex:0 0 calc((100% - 32px)/3);scroll-snap-align:start}
 @media(max-width:600px){.slider .logos span{flex-basis:100%}}
 .slider{max-width:760px;margin:24px auto;justify-content:center}.slider .logos span{display:grid;place-items:center;min-height:80px;text-align:center;font-weight:600;background:#eef2e999}
+
+/* Loading screen. The last animation hides it after 8s even if JavaScript fails */
+#loader{position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:#fff;transition:.5s;animation:give-up 0s 8s forwards}
+#loader img{width:180px;filter:brightness(0);animation:pulse 1.2s ease-in-out infinite alternate}
+#loader.done{opacity:0;visibility:hidden}
+@keyframes pulse{to{opacity:.35;transform:scale(.94)}}
+@keyframes give-up{to{visibility:hidden}}
+/* Three boxes in each row */
+#services .grid,.grid.why{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){#services .grid,.grid.why{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){#services .grid,.grid.why{grid-template-columns:1fr}}
+/* Contact form inputs */
+#form input,#form textarea{border:1px solid transparent;border-radius:14px;background:#ffffffa6;outline:none;transition:.25s}
+#form input:focus,#form textarea:focus{background:#fff;box-shadow:0 0 0 4px #ffffff99,0 10px 24px #2f3d2440;transform:translateY(-2px)}
+/* Footer: Services heading above the Digital Marketing column */
+@media(min-width:601px){footer div:has(>.two-col)>h3{margin-left:calc(50% + 12px)}}

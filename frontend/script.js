@@ -47,3 +47,6 @@ form.addEventListener('submit', async (event) => {
   }
   button.disabled = false;
 });
+
+// Hide the loading logo once the whole page has loaded
+window.addEventListener('load', () => document.querySelector('#loader').classList.add('done'));
